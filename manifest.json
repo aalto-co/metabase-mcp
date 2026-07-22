@@ -1,7 +1,7 @@
 {
   "manifest_version": "0.3",
   "name": "metabase-mcp",
-  "display_name": "Metabase",
+  "display_name": "Metabase (Titus)",
   "version": "1.1.5",
   "description": "A high-performance MCP server for Metabase analytics data access with response optimization and robust error handling.",
   "long_description": "This MCP server provides AI assistants with optimized access to Metabase analytics data. Features up to 90% token reduction through response optimization, comprehensive error handling with structured responses, and tools for searching, listing, retrieving, and exporting data from Metabase instances. Includes concurrent processing, pagination support, and export capabilities for large datasets. Supports both API key and email/password authentication methods.",
@@ -25,8 +25,6 @@
       "env": {
         "METABASE_URL": "${user_config.metabase_url}",
         "METABASE_API_KEY": "${user_config.metabase_api_key}",
-        "METABASE_USER_EMAIL": "${user_config.metabase_user_email}",
-        "METABASE_PASSWORD": "${user_config.metabase_password}",
         "EXPORT_DIRECTORY": "${user_config.export_directory}",
         "METABASE_READ_ONLY_MODE": "${user_config.read_only_mode}"
       }
@@ -77,30 +75,14 @@
       "title": "URL",
       "description": "Metabase URL",
       "required": true,
-      "default": "https://your-metabase-instance.com"
+      "default": "https://metabase.gotitus.dev"
     },
     "metabase_api_key": {
       "type": "string",
       "title": "API Key",
-      "description": "Metabase API Key. Leave empty for email/password authentication.",
-      "required": false,
-      "sensitive": true,
-      "default": ""
-    },
-    "metabase_user_email": {
-      "type": "string",
-      "title": "User Email",
-      "description": "Metabase User Email. Leave empty for API key authentication.",
-      "required": false,
-      "default": ""
-    },
-    "metabase_password": {
-      "type": "string",
-      "title": "Password",
-      "description": "Metabase User Password. Leave empty for API key authentication.",
-      "required": false,
-      "sensitive": true,
-      "default": ""
+      "description": "Your personal Metabase API key (ask Evan if you don't have one)",
+      "required": true,
+      "sensitive": true
     },
     "read_only_mode": {
       "type": "boolean",
